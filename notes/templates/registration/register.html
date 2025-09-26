@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h4 mb-0 text-center">
+            <i class="fas fa-user-plus me-2"></i>
+            Create Your Account
+          </h2>
+        </div>
+        <div class="card-body">
+          <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                  {{ error }}
+                {% endfor %}
+              </div>
+            {% endif %}
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                {{ form.username|as_crispy_field }}
+              </div>
+              
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                {{ form.password1|as_crispy_field }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form.password2|as_crispy_field }}
+              </div>
+            </div>
+            
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="termsCheck" required>
+              <label class="form-check-label" for="termsCheck">
+                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a>
+              </label>
+            </div>
+            
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus me-2"></i> Register Now
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          Already have an account? 
+          <a href="{% url 'login' %}" class="fw-bold text-decoration-none">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Terms of Service</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Add your terms and conditions here...</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 10px;
+  }
+  .card-header {
+    border-radius: 10px 10px 0 0 !important;
+  }
+  .btn-primary {
+    background-color: #4e73df;
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background-color: #3a5ccc;
+  }
+  .form-check-label a {
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  // Client-side validation
+  document.addEventListener('DOMContentLoaded', function() {
+    // Form validation
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+    
+    // Password strength indicator
+    const password1 = document.getElementById('id_password1');
+    if (password1) {
+      password1.addEventListener('input', function() {
+        const strengthIndicator = document.createElement('div');
+        strengthIndicator.className = 'password-strength mt-1 small';
+        // Add your password strength logic here
+      });
+    }
+  });
+</script>
+{% endblock %}

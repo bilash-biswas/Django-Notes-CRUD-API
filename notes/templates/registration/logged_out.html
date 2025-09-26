@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg mt-5">
+        <div class="card-header bg-success text-white">
+          <h2 class="h4 mb-0">
+            <i class="fas fa-check-circle me-2"></i>
+            Logout Successful
+          </h2>
+        </div>
+        <div class="card-body text-center py-5">
+          <div class="mb-4">
+            <i class="fas fa-sign-out-alt fa-5x text-success mb-4"></i>
+            <h3 class="h5">You have been successfully logged out</h3>
+            <p class="text-muted">Thank you for using our application</p>
+          </div>
+
+          <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'login' %}" class="btn btn-primary px-4">
+              <i class="fas fa-sign-in-alt me-2"></i>
+              Login Again
+            </a>
+            <a href="/" class="btn btn-outline-secondary px-4">
+              <i class="fas fa-home me-2"></i>
+              Return Home
+            </a>
+          </div>
+        </div>
+        <div class="card-footer text-center text-muted">
+          <small>
+            Session ended at {% now "H:i, F j, Y" %}
+          </small>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="text-muted">
+          Having trouble? <a href="{% url 'contact' %}">Contact support</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 10px;
+  }
+  .card-header {
+    border-radius: 10px 10px 0 0 !important;
+  }
+</style>
+{% endblock %}
